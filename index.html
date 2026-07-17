@@ -1,1 +1,256 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phoenix Certificate Verification</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:#f3f5f7;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+
+}
+
+.card{
+
+background:white;
+width:420px;
+max-width:100%;
+border-radius:16px;
+padding:30px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+h1{
+
+font-size:24px;
+text-align:center;
+margin-bottom:8px;
+
+}
+
+p{
+
+text-align:center;
+color:#666;
+margin-bottom:25px;
+
+}
+
+input{
+
+width:100%;
+padding:14px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-bottom:15px;
+
+}
+
+button{
+
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#111827;
+color:white;
+font-size:16px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+opacity:.9;
+
+}
+
+#result{
+
+margin-top:25px;
+
+}
+
+.success{
+
+background:#ecfdf5;
+border:1px solid #10b981;
+padding:18px;
+border-radius:10px;
+
+}
+
+.error{
+
+background:#fef2f2;
+border:1px solid #ef4444;
+padding:18px;
+border-radius:10px;
+
+}
+
+.label{
+
+font-weight:bold;
+
+}
+
+.value{
+
+margin-bottom:12px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Phoenix</h1>
+
+<p>Certificate Verification</p>
+
+<input
+id="credential"
+placeholder="Enter Credential ID"
+>
+
+<button onclick="verifyCertificate()">
+Verify
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+async function verifyCertificate(){
+
+const id=document
+.getElementById("credential")
+.value
+.trim();
+
+if(!id){
+
+alert("Enter Credential ID");
+
+return;
+
+}
+
+const response=
+await fetch("certificates.json");
+
+const data=
+await response.json();
+
+const certificate=
+data[id];
+
+const result=
+document.getElementById("result");
+
+if(certificate){
+
+result.innerHTML=`
+
+<div class="success">
+
+<h2>✅ Certificate Verified</h2>
+
+<br>
+
+<div class="value">
+
+<span class="label">Name:</span><br>
+
+${certificate.name}
+
+</div>
+
+<div class="value">
+
+<span class="label">Program:</span><br>
+
+${certificate.program}
+
+</div>
+
+<div class="value">
+
+<span class="label">Issue Date:</span><br>
+
+${certificate.issueDate}
+
+</div>
+
+<div class="value">
+
+<span class="label">Status:</span><br>
+
+${certificate.status}
+
+</div>
+
+<div class="value">
+
+<span class="label">Credential ID:</span><br>
+
+${id}
+
+</div>
+
+</div>
+
+`;
+
+}else{
+
+result.innerHTML=`
+
+<div class="error">
+
+<h2>❌ Certificate Not Found</h2>
+
+<p style="margin-top:10px;text-align:left;">
+
+The credential ID you entered does not exist.
+
+</p>
+
+</div>
+
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
